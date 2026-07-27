@@ -1,0 +1,30 @@
+import java.util.LinkedList;
+import java.util.Queue;
+
+public class QueueOperations {
+    public static void main(String[] args) {
+
+        // Create Queue using LinkedList
+        Queue<String> queue = new LinkedList<>();
+
+        // Add elements using offer()
+        queue.offer("Apple");
+        System.out.println("After adding Apple: " + queue);
+
+        queue.offer("Banana");
+        System.out.println("After adding Banana: " + queue);
+
+        queue.offer("Cherry");
+        System.out.println("After adding Cherry: " + queue);
+
+        // Remove front element using poll()
+        String removed = queue.poll();
+        System.out.println("\nRemoved element: " + removed);
+        System.out.println("Queue after poll(): " + queue);
+
+        // View front element using peek()
+        String front = queue.peek();
+        System.out.println("\nFront element using peek(): " + front);
+        System.out.println("Queue after peek(): " + queue);
+    }
+}
