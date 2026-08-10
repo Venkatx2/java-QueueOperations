@@ -1,0 +1,36 @@
+import java.util.Scanner;
+
+public class UncaughtExceptionDemo {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        Thread.UncaughtExceptionHandler customHandler = new Thread.UncaughtExceptionHandler() {
+            @Override
+            public void uncaughtException(Thread t, Throwable e) {
+                System.out.println("Custom Handler Log:");
+                System.out.println("Thread Name : " + t.getName());
+                System.out.println("Exception   : " + e.toString());
+                System.out.println("Message     : " + e.getMessage());
+            }
+        };
+
+        System.out.print("Enter a divisor: ");
+        final int divisor = sc.nextInt();
+
+        Thread thread = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                System.out.println("Thread " + Thread.currentThread().getName() + " is running...");
+                int result = 10 / divisor;
+                System.out.println("Result: " + result);
+            }
+        });
+
+        thread.setName("WorkerThread-1");
+        thread.setUncaughtExceptionHandler(customHandler);
+        thread.start();
+
+        sc.close();
+    }
+}
